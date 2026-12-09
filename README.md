@@ -1,5 +1,7 @@
 # Java Online Examination System
 
+[![Java CI](https://github.com/Syedhanifpasha/Java-Online-Examination-System/actions/workflows/maven.yml/badge.svg)](https://github.com/Syedhanifpasha/Java-Online-Examination-System/actions/workflows/maven.yml)
+
 A command-line examination application built with **Java 17**, **JDBC** and **SQLite**. It demonstrates object-oriented programming, role-based authorization, relational database operations, password hashing and automatic scoring.
 
 ## Features
@@ -30,10 +32,19 @@ A command-line examination application built with **Java 17**, **JDBC** and **SQ
 ```bash
 git clone https://github.com/Syedhanifpasha/Java-Online-Examination-System.git
 cd Java-Online-Examination-System
-mvn clean test
+mvn clean verify
 mvn exec:java
 ```
 On first launch, create an administrator username and password. Students can then register from the main menu. The database file `examination.db` is created locally and is excluded from Git.
+
+## Tests and continuous integration
+Run the automated test suite with:
+
+```bash
+mvn clean verify
+```
+
+GitHub Actions runs the same Java 17 Maven verification on pushes and pull requests to `main`. The current unit tests cover password hashing, unique salts, password verification, short-password rejection and malformed stored hashes. The workflow badge above shows the latest CI status.
 
 ## Project structure
 ```text
