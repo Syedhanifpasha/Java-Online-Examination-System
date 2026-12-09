@@ -15,4 +15,16 @@ class PasswordUtilTest {
     @Test void rejectsShortPasswords() {
         assertThrows(IllegalArgumentException.class, () -> PasswordUtil.hash("short"));
     }
+
+    @Test void rejectsNullAndMalformedStoredValues() {
+        assertFalse(PasswordUtil.verify(null, "120000:abc:def"));
+        assertFalse(PasswordUtil.verify("StrongPass123", null));
+        assertFalse(PasswordUtil.verify("StrongPass123", "not-a-valid-hash"));
+        assertFalse(PasswordUtil.verify("StrongPass123", "not-a-number:abc:def"));
+    }
+
+    @Test void rejectsIncorrectPasswordEvenWithValidStoredHash() {
+        String stored = PasswordUtil.hash("AnotherStrong123");
+        assertFalse(PasswordUtil.verify("AnotherStrong124", stored));
+    }
 }
